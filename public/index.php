@@ -5,20 +5,16 @@ require_once __DIR__ . '/../vendor/autoload.php';
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Router;
+use App\Controllers\HomeController;
 
 $request = new Request();
 $response = new Response();
 $router = new Router();
 
-// Registrando rotas
-$router->get('/', function () {
-    return '🏠 Home do mini-framework';
-});
+// Rotas com controller real
+$router->get('/', [HomeController::class, 'index']);
+$router->get('/sobre', [HomeController::class, 'sobre']);
 
-$router->get('/sobre', function () {
-    return '📄 Aki esta a Página sobre';
-});
-
-// Resolver e responder
+// Executa
 $result = $router->resolve($request);
 $response->send($result);
